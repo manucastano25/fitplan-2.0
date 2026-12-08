@@ -1,0 +1,19 @@
+FITPLAN 3.0 — GUÍA DE USO E INSTALACIÓN
+
+1. PRUEBA LOCAL
+Abre index.html en un navegador de escritorio. En Android, abre el archivo HTML con un navegador si el gestor de archivos lo permite. Algunos visores de archivos bloquean JavaScript o el guardado local; en ese caso usa la versión publicada. La PWA solo se instala desde HTTPS (o localhost durante desarrollo). No hay conexión a servicios externos.
+
+2. PUBLICACIÓN GRATUITA (una opción: GitHub Pages)
+Descomprime el ZIP. Crea un repositorio en GitHub, por ejemplo fitplan. Sube index.html, manifest.webmanifest, sw.js y la carpeta icons a la raíz del repositorio (no subas tus copias JSON). En los ajustes del repositorio, abre Pages, selecciona Deploy from a branch, elige main y / (root), y guarda. Abre la URL HTTPS que GitHub muestre en Pages. Los nombres de menús pueden variar. El repositorio público contiene el código y los valores de ejemplo; no contiene tus registros privados guardados en el navegador.
+
+3. INSTALACIÓN ANDROID
+Abre la URL publicada en Chrome, usa Instalar app si aparece o menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio. Deja cargar la primera visita con internet. Una vez instalado y cargado el service worker, se puede usar offline. No es un APK. No se ha publicado automáticamente.
+
+4. DATOS
+Perfil > Exportar copia JSON crea una copia completa. Perfil > Importar copia restaura los datos en otro dispositivo o navegador. Las copias contienen datos personales: no las subas al repositorio ni las compartas públicamente. El guardado local depende del navegador y puede perderse al borrar sus datos. No hay sincronización automática. Los históricos de comidas conservan macros de cuando se registraron; los registros de series se guardan por fecha e identificador de ejercicio. Al eliminar o regenerar ejercicios, los datos de series antiguos permanecen en la copia JSON, pero las marcas de esos ejercicios pueden dejar de mostrarse en pantalla.
+
+5. IA (FASE FUTURA, NO CONECTADA)
+Para añadir generación por IA: crear un backend autenticado (por ejemplo funciones de Vercel o Supabase), almacenar la clave de API como variable de entorno del servidor, validar solicitudes y respuestas, aplicar límites de uso y pedir consentimiento para enviar datos personales. Nunca incluir una clave API en index.html. La API puede tener coste separado de ChatGPT. Esta versión usa plantillas y sustituciones por grupo muscular, gramos, calorías o proteínas, sin IA generativa.
+
+6. CONSIDERACIONES
+Valores de referencia editables y alimentos con estimaciones por 100 g. No es una prescripción médica; consulta las indicaciones de rehabilitación antes de añadir ejercicios. Al modificar una dieta, mantener calorías o proteínas no garantiza un menú equilibrado. Al cambiar el día de la semana se ajusta la fecha de registro a ese día de la misma semana. No incluye cuenta, nube, base de datos de marcas, APK ni conexión con reloj.
